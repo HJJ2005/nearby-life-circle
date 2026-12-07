@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f5f0">
+  <title>附近生活圈 · 发现身边好去处</title>
+  <link rel="stylesheet" href="/css/app.css?v=20261205-location-picker">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="附近生活圈首页">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 40 40" fill="none"><path d="M8 24.5 20 8l12 16.5-12 8L8 24.5Z" fill="currentColor"/><path d="M13.5 24h13M17 19h6" stroke="#F5F5F0" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </span>
+      <span class="brand-copy"><strong>附近生活圈</strong><small>把日子过在附近</small></span>
+    </a>
+    <nav class="primary-nav" aria-label="主导航">
+      <button class="nav-link is-active" data-view="discover">发现</button>
+      <button class="nav-link" data-view="nearby">附近</button>
+      <button class="nav-link" data-view="following">关注</button>
+    </nav>
+    <div class="topbar-actions">
+      <button class="icon-button location-button" id="location-button" title="点击获取当前位置" aria-label="点击获取当前位置">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+        <span>当前位置</span>
+      </button>
+      <button class="location-select-button" id="location-select-button" type="button" aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-5.2 7-12a7 7 0 1 0-14 0c0 6.8 7 12 7 12Z"/><circle cx="12" cy="9" r="2.5"/></svg>
+        <span>选择位置</span>
+      </button>
+      <button class="publish-button" id="publish-button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        <span>写动态</span>
+      </button>
+      <button class="avatar-button" id="account-button" aria-label="登录">入</button>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <aside class="left-rail">
+      <section class="rail-section">
+        <p class="eyebrow">LIFE, AROUND YOU</p>
+        <h1>好生活<br>就在附近。</h1>
+        <p class="rail-intro">找家店，逛条街，认识同频的人。</p>
+      </section>
+      <section class="rail-section category-section">
+        <div class="section-label"><span>逛一逛</span><span class="label-line"></span></div>
+        <div class="category-list" id="category-list">
+          <button class="category-item is-selected" data-category="all">
+            <span class="category-icon icon-all">✳</span><span>为你推荐</span>
+          </button>
+          <div class="loading-inline">正在加载分类</div>
+        </div>
+      </section>
+      <section class="rail-note">
+        <span class="note-spark">✳</span>
+        <p>附近 3 公里<br><strong>有新的生活灵感</strong></p>
+        <button id="explore-nearby">去看看 <span aria-hidden="true">↗</span></button>
+      </section>
+      <footer class="rail-footer">关于我们&nbsp;&nbsp; 意见反馈<br>© 2026 附近生活圈</footer>
+    </aside>
+
+    <section class="main-column">
+      <section class="welcome-banner">
+        <div class="banner-content">
+          <span class="banner-kicker">A GOOD DAY STARTS CLOSE</span>
+          <h2>今天，去附近<br>发现一点新鲜。</h2>
+          <p>从一顿好饭开始，认识你生活的这座城。</p>
+          <button id="banner-explore" class="banner-link">看看附近有什么 <span aria-hidden="true">→</span></button>
+        </div>
+      </section>
+
+      <section class="feed-section" aria-labelledby="feed-title">
+        <div class="feed-heading">
+          <div>
+            <p class="eyebrow">THE NEIGHBORHOOD EDIT</p>
+            <h2 id="feed-title">此刻的附近</h2>
+          </div>
+          <div class="feed-tabs" role="group" aria-label="动态筛选">
+            <button class="feed-tab is-active" data-feed="hot">大家在看</button>
+            <button class="feed-tab" data-feed="following">我的关注</button>
+          </div>
+        </div>
+        <div class="feed-list" id="feed-list" aria-live="polite">
+          <div class="loading-state"><span class="loader"></span><p>正在收集附近的新鲜事</p></div>
+        </div>
+        <button id="load-more" class="load-more">再看看 <span aria-hidden="true">↓</span></button>
+      </section>
+    </section>
+
+    <aside class="right-rail">
+      <section class="search-box">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.2 4.2"/></svg>
+        <input id="search-input" type="search" placeholder="搜一家店、一种生活..." aria-label="搜索地点">
+        <button id="search-button" aria-label="开始搜索">↵</button>
+      </section>
+
+      <section class="nearby-panel">
+        <div class="panel-heading">
+          <div><p class="eyebrow">CLOSE TO YOU</p><h2>附近好去处</h2></div>
+          <button class="text-button" id="refresh-nearby" title="刷新附近地点">换一批 <span aria-hidden="true">↻</span></button>
+        </div>
+        <div class="nearby-list" id="nearby-list">
+          <div class="loading-inline">正在找附近的好去处</div>
+        </div>
+        <button class="panel-more" id="all-nearby">探索更多地点 <span aria-hidden="true">→</span></button>
+      </section>
+
+      <section class="city-card">
+        <div class="city-topline"><span class="live-dot"></span> 今日城市灵感</div>
+        <h3>慢一点，<br>城市会告诉你答案。</h3>
+        <p>去常走的路上，拐一个没走过的弯。</p>
+        <span class="city-index">HANGZHOU / 30.27°N</span>
+      </section>
+
+      <section class="join-card">
+        <div class="join-mark">N</div>
+        <div><strong>你的附近，也值得被看见。</strong><p>分享一家店，认识一群人。</p></div>
+        <button id="join-button" aria-label="加入附近生活圈">→</button>
+      </section>
+    </aside>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <dialog class="modal" id="login-modal">
+    <form method="dialog" class="modal-dismiss"><button aria-label="关闭">×</button></form>
+    <div class="modal-brand"><span class="brand-mark">N</span><span>附近生活圈</span></div>
+    <p class="eyebrow">WELCOME TO YOUR NEIGHBORHOOD</p>
+    <h2>登录，继续逛附近。</h2>
+    <p class="modal-description">用手机号登录，发布动态、收藏喜欢的地方。</p>
+    <form id="login-form" class="login-form">
+      <label for="phone-input">手机号</label>
+      <input id="phone-input" name="phone" inputmode="numeric" autocomplete="tel" maxlength="11" placeholder="请输入 11 位手机号" required>
+      <div class="code-row">
+        <div><label for="code-input">短信验证码</label><input id="code-input" name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="6 位验证码" required></div>
+        <button type="button" id="send-code">获取验证码</button>
+      </div>
+      <button type="submit" class="submit-button">进入生活圈 <span aria-hidden="true">→</span></button>
+      <p class="form-hint">当前为开发环境，验证码会显示在后端控制台日志。</p>
+    </form>
+  </dialog>
+
+  <dialog class="modal publish-modal" id="publish-modal">
+    <form method="dialog" class="modal-dismiss"><button aria-label="关闭">×</button></form>
+    <p class="eyebrow">SHARE A LITTLE MOMENT</p>
+    <h2>分享你的附近。</h2>
+    <p class="modal-description">一段日常，也可以成为别人的灵感。</p>
+    <form id="publish-form" class="login-form">
+      <label for="post-place">关联地点</label>
+      <input id="post-place" placeholder="从附近地点卡片选择" readonly required>
+      <label for="post-title">给这条动态起个标题</label>
+      <input id="post-title" maxlength="80" placeholder="例如：巷子深处的好咖啡" required>
+      <label for="post-content">说说你的发现</label>
+      <textarea id="post-content" maxlength="2000" rows="5" placeholder="写下你的体验、推荐理由或小小故事..." required></textarea>
+      <label for="post-images">图片链接 <span class="optional">选填，多张用逗号分隔</span></label>
+      <input id="post-images" placeholder="https://...">
+      <button type="submit" class="submit-button">发布动态 <span aria-hidden="true">→</span></button>
+    </form>
+  </dialog>
+
+  <dialog class="modal comments-modal" id="comments-modal">
+    <form method="dialog" class="modal-dismiss"><button aria-label="关闭">×</button></form>
+    <p class="eyebrow">NEIGHBORHOOD CONVERSATION</p>
+    <h2>聊聊这条动态。</h2>
+    <div class="comments-list" id="comments-list"><div class="loading-inline">正在加载评论</div></div>
+    <form id="comment-form" class="comment-form">
+      <label class="visually-hidden" for="comment-content">写一条评论</label>
+      <input id="comment-content" maxlength="500" placeholder="说一句友善的话..." required>
+      <button type="submit" aria-label="发送评论">发送 <span aria-hidden="true">→</span></button>
+    </form>
+  </dialog>
+
+  <dialog class="modal post-detail-modal" id="post-detail-modal" aria-labelledby="post-detail-title">
+    <form method="dialog" class="modal-dismiss"><button aria-label="关闭">×</button></form>
+    <div id="post-detail-content" class="post-detail-content">
+      <div class="loading-state"><span class="loader"></span><p>正在加载动态</p></div>
+    </div>
+  </dialog>
+
+  <dialog class="modal location-picker-modal" id="location-picker-modal" aria-labelledby="location-picker-title">
+    <form method="dialog" class="modal-dismiss"><button aria-label="关闭">×</button></form>
+    <p class="eyebrow">CHOOSE YOUR NEIGHBORHOOD</p>
+    <h2 id="location-picker-title">选择一个位置</h2>
+    <p class="modal-description">搜索地址或地点，也可以直接在地图上点选。</p>
+    <form class="location-search" id="location-search-form">
+      <label class="visually-hidden" for="location-search-input">搜索地址或地点</label>
+      <input id="location-search-input" type="search" placeholder="输入街道、商圈或地点名称" autocomplete="off">
+      <button type="submit">搜索</button>
+    </form>
+    <div class="location-picker-results" id="location-picker-results" aria-live="polite">
+      <span>搜索结果会显示在这里</span>
+    </div>
+    <div class="location-picker-map" id="location-picker-map" role="application" aria-label="点击地图选择位置"></div>
+    <div class="location-picker-selection" id="location-picker-selection" aria-live="polite">请搜索地点或在地图上选择位置</div>
+    <div class="location-picker-actions">
+      <button type="button" class="current-location-action" id="picker-current-location">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2"/></svg>
+        使用当前位置
+      </button>
+      <button type="button" class="location-confirm-button" id="confirm-location" disabled>确认此位置</button>
+    </div>
+  </dialog>
+
+  <script src="/js/amap-config.local.js"></script>
+  <script src="https://webapi.amap.com/loader.js"></script>
+  <script src="/js/app.js?v=20261205-location-picker" defer></script>
+</body>
+</html>

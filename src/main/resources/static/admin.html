@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>内容管理 · 附近生活圈</title>
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+  <header class="admin-header">
+    <a href="/" class="brand">附近生活圈 <span>内容管理</span></a>
+    <div class="header-actions">
+      <span id="session-state">正在检查登录状态</span>
+      <a href="/">返回首页</a>
+    </div>
+  </header>
+  <main class="admin-shell">
+    <section class="page-heading">
+      <div>
+        <p class="eyebrow">COMMUNITY OPERATIONS</p>
+        <h1>内容管理</h1>
+        <p>查看用户举报，处理动态公开状态。</p>
+      </div>
+      <button id="refresh-button" class="button button-primary" type="button">刷新数据</button>
+    </section>
+    <section class="panel">
+      <div class="panel-heading">
+        <div><h2>动态</h2><p>下架内容会从公开动态和评论页隐藏。</p></div>
+        <label>状态
+          <select id="post-status">
+            <option value="">全部</option>
+            <option value="0">公开</option>
+            <option value="2">已下架</option>
+          </select>
+        </label>
+      </div>
+      <div id="post-list" class="data-list" aria-live="polite"><div class="empty">读取中…</div></div>
+      <div class="list-footer">
+        <span id="post-page-label">第 1 页</span>
+        <div><button id="post-prev" class="button" type="button">上一页</button>
+          <button id="post-next" class="button" type="button">下一页</button></div>
+      </div>
+    </section>
+    <section class="panel">
+      <div class="panel-heading"><div><h2>用户举报</h2><p>处理完成后可标记为已处理。</p></div></div>
+      <div id="report-list" class="data-list" aria-live="polite"><div class="empty">读取中…</div></div>
+      <div class="list-footer">
+        <span id="report-page-label">第 1 页</span>
+        <div><button id="report-prev" class="button" type="button">上一页</button>
+          <button id="report-next" class="button" type="button">下一页</button></div>
+      </div>
+    </section>
+    <p id="notice" class="notice" role="status"></p>
+  </main>
+  <script src="/js/admin.js"></script>
+</body>
+</html>
